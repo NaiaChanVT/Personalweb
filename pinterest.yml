@@ -1,0 +1,46 @@
+name: Último pin
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  pin:
+    runs-on: ubuntu-latest
+    env:
+      PIN_USER: HarunaSuperStar
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bajar el último pin
+        run: |
+          python3 - <<'PY'
+          import os, re, urllib.request, xml.etree.ElementTree as ET
+          def bajar(url):
+              req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+              return urllib.request.urlopen(req, timeout=30).read()
+          feed = ET.fromstring(bajar(f"https://www.pinterest.com/{os.environ['PIN_USER']}/feed.rss"))
+          desc = feed.findtext("channel/item/description") or ""
+          m = re.search(r'src="(https://i\.pinimg\.com/[^"]+)"', desc)
+          if not m:
+              raise SystemExit("El feed no trae ninguna imagen")
+          url = m.group(1)
+          try:
+              data = bajar(url.replace("/236x/", "/736x/"))
+          except Exception:
+              data = bajar(url)
+          os.makedirs("img", exist_ok=True)
+          open("img/pinterest.jpg", "wb").write(data)
+          PY
+      - name: Guardar y publicar si cambió
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add img/pinterest.jpg
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git commit -m "Actualizar último pin"
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
