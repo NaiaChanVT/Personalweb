@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emma website</title>
+<link rel="apple-touch-icon" sizes="180x180" href="favicon_io/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon_io/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon_io/favicon-16x16.png">
+<link rel="manifest" href="favicon_io/site.webmanifest">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;display:grid;place-items:center;padding:12px;background:#232a45 radial-gradient(#ffffff22 1px,#0000 1px) 0 0/14px 14px;color:#1d2038;font:14px/1.6 "DotGothic16",monospace}
+.win{width:100%;max-width:980px;background:#e7e4f0;border:3px solid #1d2038;border-radius:10px;overflow:hidden;box-shadow:8px 8px 0 #0006}
+header{background:#1d2038;color:#fff;padding:10px 14px;font-size:18px}
+nav{display:flex;gap:8px;padding:10px 12px;flex-wrap:wrap}
+.btn{flex:1;min-width:90px;text-align:center;font:inherit;color:inherit;text-decoration:none;background:#fff;border:2px solid #1d2038;box-shadow:2px 2px 0 #1d2038;padding:6px 10px;cursor:pointer}
+main{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:12px;padding:0 12px 12px}
+main>div{display:flex;flex-direction:column;gap:10px;min-width:0}
+.foto{aspect-ratio:1;position:relative;display:grid;place-items:center;background:#cfcbe0;border:2px solid #1d2038;overflow:hidden}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+details,.caja{background:#fff;border:2px solid #1d2038}
+summary{padding:6px 10px;cursor:pointer}
+table{width:100%;border-collapse:collapse}
+td,th{padding:4px 10px;border-top:1px solid #bbb;text-align:left}
+h2{font-size:15px;background:#8f86c4;color:#fff;padding:3px 10px}
+.texto{padding:10px;height:130px;overflow:auto}
+.links{display:flex;gap:8px}
+pre{font:14px/1.25 "DotGothic16",monospace;background:#fff;border:2px solid #1d2038;padding:14px 4px;text-align:center;overflow:auto}
+@media (max-width:720px){main{grid-template-columns:1fr}}
+
+body{background:linear-gradient(135deg,#8b9094,#44494e)}
+.win{background:#d9dbdd;border:8px solid #6d7074;border-radius:16px;box-shadow:0 0 30px #fff8}
+header{background:linear-gradient(#000 60%,#666);border-top:3px solid #fff}
+nav{background:repeating-linear-gradient(#b9bbbd 0 3px,#a9abad 3px 4px);padding-bottom:0;align-items:end}
+nav .btn{background:linear-gradient(#fff,#d9dbdd);border:1px solid #888;border-bottom:0;border-radius:8px 8px 0 0;box-shadow:none;font-size:17px}
+nav .btn[aria-pressed=true]{background:#fff;padding-top:11px;font-weight:bold}
+.regla{height:22px;margin-bottom:12px;border-block:1px solid #888;background:repeating-linear-gradient(90deg,#777 0 1px,#0000 1px 10px) bottom/100% 7px no-repeat,#eee}
+h2{background:none;color:#555;text-shadow:1px 1px 0 #bbb;font-size:17px}
+.texto,.foto{border:3px inset #ccc}
+.texto{margin:0 6px 6px}
+.foto{background:#c5c8ca}
+.links .btn,#saludo{background:#d0d2d4;box-shadow:inset 1px 1px #fff;border:1px solid #777}
+.vista{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px 12px}
+.vista p{padding:10px}
+[hidden]{display:none!important}
+footer{background:#c4c6c8;border-top:1px solid #888;text-align:center}
+@media (max-width:720px){#proyectos{grid-template-columns:1fr}}
+
+.url{display:flex;gap:10px;padding:0 12px 8px;white-space:nowrap}
+.url span{flex:1;overflow:hidden;background:#fff;border:2px inset #ccc;padding:0 8px}
+.scroll{height:min(560px,62vh);overflow-y:auto;border-block:2px solid #888;padding-top:12px;background:#e6e7e9}
+.mas{display:grid;gap:12px;padding:0 12px 12px}
+.mas p{padding:10px}
+.fin{text-align:center}
+small{font-size:11px;color:#a33}
+</style>
+</head>
+<body>
+<div class="win">
+<header>▶ ようこそ！ Bienvenido a mi cuarto (´▽｀)♪</header>
+<nav><button class="btn" data-v="inicio" aria-pressed="true">inicio <small lang="ja">ホーム</small></button><button class="btn" data-v="proyectos" aria-pressed="false">proyectos <small lang="ja">作品</small></button><button class="btn" data-v="galeria" aria-pressed="false">galería <small lang="ja">写真</small></button></nav>
+<div class="regla" aria-hidden="true"></div>
+<div id="inicio">
+<div class="url">◀ ▶ ⟳ <span>http://Emma.local/ホーム</span></div>
+<div class="scroll" tabindex="0">
+<main>
+  <div id="yo">
+    <div class="foto">foto1.jpg<img src="img/foto1.jpg" alt="Foto principal" onerror="this.remove()"></div>
+    <details open><summary>Sobre mí</summary>
+      <table><tr><th>Dato</th><th>Tengo Ansiedad Social.</th></tr><tr><td>Nombre</td><td>Emmanuel</td></tr><tr><td>id</td><td>3mm4</td></tr><tr><td>Pronombres</td><td>He</td></tr></table>
+    </details>
+    <div class="mini">
+      <div class="foto">foto2<img src="img/foto2.jpg" alt="Foto 2" onerror="this.remove()"></div>
+      <div class="foto">foto3<img src="img/foto3.jpg" alt="Foto 3" onerror="this.remove()"></div>
+    </div>
+  </div>
+  <div>
+    <section class="caja" id="notas"><h2>Notas.txt <span lang="ja">メモ</span></h2><div class="texto">Holaaa, este es mi pequeño espacio en alguna parte de internet, aqui subo cositas que me gustan o proyectos, solo pasa a leer y chismosear lo poco que hay.</div></section>
+    <div class="links"><a class="btn" href="https://jp.pinterest.com/HarunaSuperStar/">Pinterest</a><a class="btn" href="https://www.instagram.com/oxxyunsee/">Instagram</a><a class="btn" href="#">link 3</a></div>
+    <section class="caja" id="gustos"><h2>Gustos.txt <span lang="ja">好き</span></h2><div class="texto">Me gusta la cultura asiatica, mayormente la japonesa mi sueño es poder viajar por Japón algun dia, tambien me gusta la musica en concreto el kpop donde mi grupo favorito es ILLIT.</div></section>
+    <button class="btn" id="saludo" type="button">(￣▽￣)ノ saludar</button>
+  </div>
+  <div>
+<pre aria-hidden="true">
+⠀⠀⠀⠀⠀⢀⠴⠚⠉⠉⠑⠦⠴⠚⠋⠉⠒⢄
+⠀⠀⠀⠀⢠⠋⠀⠀⠀⠀⠀⠀⠀⠸⣄⠀⢘⡄⢷
+⠀⠀⠀⠀⢸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⣏⠀⣼
+⠀⠀⠀⠀⠈⢇⢰⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢠⠏
+⠀⠀⠀⠀⠀⠈⢣⡳⣄⠀⠀⠀⠀⠀⠀⢀⡴⠋
+⠀⠀⠀⠀⠀⠀⠀⠙⠢⣕⠢⢄⢀⡠⠖⠋
+⠀⠀⣠⡴⠒⠦⣄⠀⠀⠀⠉⠉⠁⠀⠀⣀⡤⠤⢄⡀
+⢀⡞⠁⠀⠀⠀⠈⠛⠉⠉⠉⠉⠉⠉⠲⠏⠀⠀⠀⠘⢦
+⢸⡇⠀⠀⠀⠀⢀⡖⢳⠀⣠⠺⡄⠀⠀⠀⠀⠀⠀⠀⢘⡆
+⠀⢻⠇⠀⠀⢀⣾⣶⡏⢀⣿⣴⠇⠀⠀⠀⠀⠀⠠⢀⡾
+⠀⡏⢠⠖⠓⡾⢿⡿⠀⠸⣿⣿⢠⠀⠢⣄⠀⠀⠀⢻
+⢸⠀⠈⠛⠚⠁⠀⠀⠺⠃⠈⠁⠐⠦⣴⠿⠀⠀⠀⢸⡆
+⢸⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⠃
+⠀⢧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣾⡄
+⠀⠈⣷⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⠞⠁⣧
+⠀⠀⡯⠙⠲⣄⡀⠀⠀⠀⠀⠀⠀⠀⢀⣠⠖⠋⠀⠀⡟
+⠀⠀⢳⣤⢡⣤⠉⠛⣲⡶⠒⠲⣞⠛⢉⣀⠀⠀⠀⣼⠃
+⠀⠀⠀⠙⠓⠧⠴⠚⠉⠀⠀⠀⠙⢦⣀⠈⠁⣀⡴⠋
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠉⠉
+</pre>
+    <div class="foto">foto4.jpg<img src="img/foto4.jpg" alt="Foto 4" onerror="this.remove()"></div>
+  </div>
+</main>
+<div class="mas">
+ <section class="caja"><h2>ahora ando en… <span lang="ja">今</span></h2><p>Mis proyectos: Intento crear un juego para Nintendo DS</p></section>
+ <section class="caja"><h2>favoritos <span lang="ja">お気に入り</span></h2><p>✿ Consolas retro como Nintendo<br>✿ ILLIT<br>✿ Musica japonesa<br>✿ Me gustan los gatos</p></section>
+ <p class="fin">❀ またね！ ¡nos vemos! ❀</p>
+</div>
+</div>
+</div>
+<section class="vista" id="proyectos" hidden>
+ <div class="caja"><h2>Unnamed.txt</h2><p>Text</p></div>
+ <div class="caja"><h2>Unnamed.txt</h2><p>Text</p></div>
+ <div class="caja"><h2>Unnamed.txt</h2><p>Text</p></div>
+ <div class="caja"><h2>Unnamed.txt</h2><p>Text</p></div>
+</section>
+<section class="vista" id="galeria" hidden>
+ <div class="foto">foto1.jpg<img src="img/foto1.jpg" alt="Foto 1" onerror="this.remove()"></div>
+ <div class="foto">foto2.jpg<img src="img/foto2.jpg" alt="Foto 2" onerror="this.remove()"></div>
+ <div class="foto">foto3.jpg<img src="img/foto3.jpg" alt="Foto 3" onerror="this.remove()"></div>
+ <div class="foto">foto4.jpg<img src="img/foto4.jpg" alt="Foto 4" onerror="this.remove()"></div>
+</section>
+<footer aria-hidden="true">◀ ▮▮▮▮▯▯▯ ▶</footer>
+</div>
+<script>
+const botones=document.querySelectorAll("nav button");
+botones.forEach(b=>b.onclick=()=>{
+  botones.forEach(o=>{o.setAttribute("aria-pressed",o===b);document.getElementById(o.dataset.v).hidden=o!==b});
+});
+document.getElementById("saludo").onclick=e=>e.target.textContent="¡Holaa! ヽ(・∀・)ﾉ";
+</script>
+</body>
+</html>

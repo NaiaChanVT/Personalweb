@@ -56,6 +56,7 @@ footer{background:#c4c6c8;border-top:1px solid #888;text-align:center}
 .mas p{padding:10px}
 .fin{text-align:center}
 small{font-size:11px;color:#a33}
+progress{width:100%;height:22px;accent-color:#b23a2b}
 </style>
 </head>
 <body>
@@ -109,6 +110,8 @@ small{font-size:11px;color:#a33}
   </div>
 </main>
 <div class="mas">
+ <section class="caja"><h2>meta: ir a Japón <span lang="ja">目標</span></h2><p><progress id="meta" max="100" value="18" aria-label="Ahorro para Japón"></progress><br><b id="pct">18%</b> del 100% ahorrado ✈</p></section>
+ <section class="caja"><h2>lugares por conocer <span lang="ja">旅</span></h2><p>⛩ Kioto: Fushimi Inari<br>🗼 Tokio: Akihabara y Shibuya<br>🦌 Nara: el parque de los venados<br>🐙 Osaka: Dotonbori</p></section>
  <section class="caja"><h2>ahora ando en… <span lang="ja">今</span></h2><p>Mis proyectos: Intento crear un juego para Nintendo DS</p></section>
  <section class="caja"><h2>favoritos <span lang="ja">お気に入り</span></h2><p>✿ Consolas retro como Nintendo<br>✿ ILLIT<br>✿ Musica japonesa<br>✿ Me gustan los gatos</p></section>
  <p class="fin">❀ またね！ ¡nos vemos! ❀</p>
@@ -135,6 +138,11 @@ botones.forEach(b=>b.onclick=()=>{
   botones.forEach(o=>{o.setAttribute("aria-pressed",o===b);document.getElementById(o.dataset.v).hidden=o!==b});
 });
 document.getElementById("saludo").onclick=e=>e.target.textContent="¡Holaa! ヽ(・∀・)ﾉ";
+
+// Cambia solo este número para actualizar tu meta
+const AHORRO=18;
+document.getElementById("meta").value=AHORRO;
+document.getElementById("pct").textContent=AHORRO+"%";
 </script>
 </body>
 </html>
